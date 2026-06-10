@@ -67,13 +67,16 @@ else
   warning('GLES3 not supported; shadertoy & texturator are NOT included in this build')
 endif
 
-dep_libpng = dependency('libpng', required : false)
+dep_libpng = dependency('libpng', required : get_option('libpng'))
 
 if dep_libpng.found()
   add_project_arguments('-DHAVE_LIBPNG', language : 'c')
 endif
 
-dep_common = [dep_m, dep_threads, dep_libdrm, dep_gbm, dep_egl, dep_gles2, dep_libpng]
+dep_common = [dep_m, dep_threads, dep_libdrm, dep_gbm, dep_egl, dep_gles2]
+if dep_libpng.found()
+  dep_common += dep_libpng
+endif
 
 dep_gst = []
 foreach _dep : [

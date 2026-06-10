@@ -3,3 +3,9 @@ option(
   type : 'feature',
   description : 'Enable support for gstreamer and cube-video'
 )
+
+option(
+  'libpng',
+  type : 'feature',
+  description : 'Enable PNG frame writing support'
+)
